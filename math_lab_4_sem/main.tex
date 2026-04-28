@@ -1,0 +1,252 @@
+\documentclass[10pt,a4paper,oneside]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{stmaryrd}
+\usepackage{cmll}
+\usepackage{mathrsfs}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm,bindingoffset=0cm]{geometry}
+\usepackage{proof}
+\usepackage{multicol}
+\usepackage{mathabx}
+\usepackage{comment}
+\usepackage{hyperref}
+\usepackage[normalem]{ulem}
+\usepackage{enumitem,tabularx}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{placeins}
+
+\makeatother
+
+\usepackage{minted}
+
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+    \Large \textbf{Лабораторная работа №4.1}\\[0.5cm]
+    \large \textbf{Вариант 61}\\[2cm]
+
+    \large \textbf{Рокачевский Григорий Александрович}\\[0.5cm]
+    \large \textbf{M3234}
+\end{center}
+\end{titlepage}
+
+$$
+f(x) = \begin{cases} 
+            x^3 \text{, \hspace{5pt}} x < 1 \\
+            2x^2 \text{, \hspace{5pt}} 1\le x \le 2.5 \\
+            1 \text{, \hspace{5pt}} x> 2.5
+
+        \end{cases}
+$$
+
+
+$$
+F(x) = \begin{cases} 
+            x \text{, \hspace{5pt}} x \le 1 \\
+            x^2 \text{, \hspace{5pt}} 1 < x \le 2 \\
+            4 \text{, \hspace{5pt}} x> 2
+
+        \end{cases}
+$$
+
+$$E = [0, 4]$$
+
+\section*{Аналитический метод}
+
+\subsection*{Измеримость по Лебегу}
+
+Заметим, что $x^3$ при $x < 1$ возрастает, а $2x^2$ возрастает при $1 \le x \le 2.5$.
+
+Возьмем $a \in \mathbb{R}$ и рассмотрим лебегово множество $E(f \ge a)$. Оно измеримо: 
+
+\begin{enumerate}
+    \item При $x \in [0, 1)$ $f(x) \ge a$ -- либо на пустом множестве, либо на $[0, 1)$, либо на полуинтевале вида $[\sqrt[3]{a}, 1)$ (если $\sqrt[3]{a}\in[0, 1)$).
+    \item При $x \in [1, 2.5]$ $f(x) \ge a$ -- либо на пустом множестве, либо на $[1, 2.5]$, либо на отрезке вида $\Big[\sqrt{\dfrac{a}{2}}, 2.5\Big]$ (если $\sqrt{\dfrac{a}{2}} \in [1, 2.5]$).
+    \item При $x \in (2.5, 4]$ $f(x) \ge a$ -- либо на пустом множестве, либо на $(2.5, 4]$ (если $a \le 1$).
+\end{enumerate}
+
+Все перечисленные множества измеримы, поэтому любое их объединение -- измеримо. Значит лебеговы множества вида $E(f \ge a)$ измеримы для любого $a \in \mathbb{R}$, а значит и все лебеговы множества измеримы.
+
+\subsection*{Последовательность простых функций}
+
+Необходимо построить последовательность простых функций $f_n(x)$ такую, чтобы $f_n \le f$, $f_n \to f$ почти всюду на $E$.
+
+\begin{enumerate}
+    \item При $x \in (2.5, 4]$ положим $f_n = 1$.
+    \item При $x \in [0, 1)$. $f_n \to x^3$. Разобьем $[0, 1)$ на $2^n$ частей: $A_k = \Big[\dfrac{k}{2^n}, \dfrac{k + 1}{2^n} \Big)$, где $k = 0, 1, \dots, 2^n - 1$ - это допустимое разбиение $[0, 1)$. И положим $f_n = \Big(\dfrac{k}{2^n}\Big)^3$ на $A_k$. Тогда $0 \le f_n \le f$, $f_n \to f$ на $[0, 1)$, $f_n$ монотонно возрастают, так как при переходе $n \to n + 1$ мы просто делим $A_k$ пополам: на левой части $f_{n + 1} = f_n$, а на правой $f_{n + 1} > f_n$.
+    \item При $x \in [1, 2.5]$. $f_n \to 2x^2$. Аналогично предыдущему пункту разделим отрезок на $2^n$ частей, но только теперь мы должны сместить $A_k$ на 1 вправо и увеличить в $2.5 - 1 = 1.5$ раз.
+
+    $B_k = \Big[1 + 1.5\cdot\dfrac{k}{2^n}, 1 + 1.5\cdot\dfrac{k + 1}{2^n} \Big) = \Big[1 + \dfrac{3k}{2^{n + 1}}, 1 + \dfrac{3(k + 1)}{2^{n + 1}} \Big)$. Положим $f_n = 2\cdot\Big(1 + \dfrac{3k}{2^{n + 1}}\Big)^2$ на $B_k$. И тут по аналогичным причинам $0 \le f_n \le f$, $f_n \to f$ на $[1, 2.5]$, $f_n$ монотонно возрастают.
+\end{enumerate}
+
+Итого нужные нам простые функции:
+
+$$f_n = \sum_{k = 0}^{2^n - 1}\Big(\dfrac{k}{2^n}\Big)^3\chi_{A_k}(x) + \sum_{k = 0}^{2^n - 1}2\cdot\Big(1 + \dfrac{3k}{2^{n + 1}}\Big)^2\chi_{B_k}(x) + 1\cdot\chi_{(2.5, 4]}(x)$$
+
+
+
+
+\subsection*{Сходимость интегралов}
+
+ Так как $f_n$ положительны, монотонно возрастают и $f_n \to f$ почти всюду на $E$, то по теореме Беппо Леви:
+
+ $$\lim_{n\to \infty}{\int_Ef_n d\lambda} = \int_E fd\lambda$$
+
+
+
+ \subsection*{Мера Лебега-Стилтьеса}
+
+ Для того, чтобы $F$ задавала меру Лебега-Стилтьеса функция должна быть возрастающей и непрервыной слева. Проверим эти факты:
+
+ \begin{enumerate}
+     \item  Действительно, $x$ строго возрастает на $(-\infty, 1]$ (и $x \le 1$), $x^2$ строго возрастает  на $(1, 2]$ (и $1 < x^2 \le 4$), $4$ нестрого возрастает на $(2, +\infty)$. Как итог $F(x)$ возрастает на $\mathbb{R}$.
+     \item При $x \le 1$ функция $x$ непрерывна слева, при $1 < x \le 2$ функция $x^2$ непрерывна слева, при $x > 2$ функция $4$ непрерывна слева. Поэтому $F(x)$ непрерывна слева на $\mathbb{R}$. 
+     
+     P.S. Хотя можно просто заметить, что $F$ непрерывна всюду на $\mathbb{R}$, откуда следует непрерывность слева.
+ \end{enumerate}
+
+ Значит, данная функция $F$ задает меру Лебега-Стилтьеса $\mu_F$ на $\mathbb{R}$.
+
+ \subsection*{Интеграл Лебега-Стилтьеса}
+
+ $$
+ \int_Efd\mu_F = \int_{[0, 1)}fd\mu_F +\int_{\{1\}}fd\mu_F + \int_{(1, 2]}fd\mu_F + \int_{(2, 2.5]}fd\mu_F + \int_{(2.5, 4]}fd\mu_F
+ $$
+ 
+ $$\int_{[0, 1)}x^3d\mu_F + \int_{\{1\}}2x^2d\mu_F + \int_{(1, 2]}2x^2d\mu_F + \int_{(2, 2.5]}2x^2d\mu_F + \int_{(2.5, 4]}d\mu_F$$
+
+ Вычисляем интегралы от $fF'dx$:
+
+  $$\int_{0}^{1}x^3\cdot 1dx + \int_{1}^{1}2x^2\cdot dx + \int_{1}^{2}2x^2\cdot 2xdx + \int_{2}^{2.5}2x^2\cdot 0dx + \int_{2.5}^{4}0dx$$
+
+  $$\int_Efd\mu_F = \dfrac{x^4}{4}\Big|_0^1 + x^4\Big|_1^2 = \dfrac{61}{4}$$
+
+  \subsection*{Интеграл Лебега}
+
+  Также посчитаем интеграл по мере Лебега, чтобы было с чем сравнивать численный метод.
+
+  $$\int_{E}fd\lambda = \int_{[0, 1)}x^3d\lambda + \int_{[1, 2.5]}2x^2d\lambda + \int_{(2.5, 4]}1d\lambda$$
+
+  Интегралы Лебега равны соответвующим интегралам Римана, поэтому: 
+
+  $$\int_{E}fd\lambda = \dfrac{x^4}{4}\Big|_0^1 + \dfrac{2x^3}{3}\Big|_1^{2.5} + x\Big|_{2.5}^4 = \dfrac{23}{2}$$
+
+
+\section*{Численный метод}
+
+\subsection*{Графики}
+
+Построим графики для $f_n$ с помощью \textit{Desmos}.
+
+Красный график - график функции $f$, черный - $f_n$:
+
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.48\linewidth]{images/n1.png}
+    \hfill
+    \includegraphics[width=0.48\linewidth]{images/n2.png}
+    \caption{$n=1$ (слева), $n=2$ (справа)}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.48\linewidth]{images/n3.png}
+    \hfill
+    \includegraphics[width=0.48\linewidth]{images/n4.png}
+    \caption{$n=3$ (слева), $n=4$ (справа)}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.48\linewidth]{images/n5.png}
+    \hfill
+    \includegraphics[width=0.48\linewidth]{images/n6.png}
+    \caption{$n=5$ (слева), $n=6$ (справа)}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.48\linewidth]{images/n7.png}
+    \hfill
+    \includegraphics[width=0.48\linewidth]{images/n8.png}
+    \caption{$n=7$ (слева), $n=8$ (справа)}
+\end{figure}
+
+\FloatBarrier
+
+\subsection*{Считаем интегралы}
+
+Так как $f_n$ -- простая функция, то $\displaystyle\int_Ef_nd\mu = \sum_{k = 0}^{N}C_k\mu(A_k)$, где $A_k$ -- допустимое разбиение $E$.
+
+Поэтому найдем для $f_n$ допустимое разбиение и значения на каждом $A_k$: 
+
+\begin{minted}[linenos, fontsize=\small]{python}
+def fn(n):
+    C = []
+    A = []
+
+    amount = 2 ** n
+    # [0, 1)
+    h = 1.0 / amount
+    for k in range(amount):
+        a = k * h
+        b = (k + 1) * h
+        A.append((a, b))
+        C.append(a**3)
+
+    # [1, 2.5]
+    h *= 1.5
+    for k in range(amount):
+        a = 1 + k * h
+        b = 1 + (k + 1) * h
+        A.append((a, b))
+        C.append(2 * a**2)
+
+    # (2.5, 4] fn = 1
+    A.append((2.5, 4.0))
+    C.append(1.0)
+    return C, A
+\end{minted}
+
+
+Функция для вычисления интеграла по мере от простой функции:
+
+\begin{minted}[linenos, fontsize=\small]{python}
+def calc_int(C, A, measure):
+    res = 0.0
+    for k in range(len(C)):
+        res += C[k] * measure(A[k][0], A[k][1])
+    return res
+\end{minted}
+
+Меры Лебега и Лебега-Стилтьеса:
+
+\begin{minted}[linenos, fontsize=\small]{python}
+def m_lebesgue(a, b):
+    return b - a
+
+def m_lebesgue_stieltjes(a, b):
+    return F(b) - F(a)
+\end{minted}
+
+\subsection*{Результаты}
+
+Посчитаем интегралы от $f_n$ для $n = 1, 2, \dots, 20$. Берем относительно маленькие $n$, потому что строим разбиение на $2^{n + 1} + 1$ интервалов.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/results.png}
+    \caption{Результаты работы программы}
+\end{figure}
+
+Как видно из результатов работы программы при увеличении $n$ интегралы от $f_n$ стремятся к аналитически посчитанным ранее $\displaystyle\int_Efd\lambda$ и $\displaystyle\int_Efd\mu_F$.
+
+\end{document}
